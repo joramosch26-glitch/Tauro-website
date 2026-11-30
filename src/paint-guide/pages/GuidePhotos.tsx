@@ -25,6 +25,10 @@ const FORMULA_LABEL_FILE_HINT = "JPEG, PNG, or WebP · original resolution retai
 const unsupportedImageMessage = "This photo format isn’t supported by this browser. Please export or save it as JPG and try again.";
 const errorText = (error: unknown) => error instanceof PhotoPreparationError && error.code === "unsupported"
   ? error.message === "unsupported" ? unsupportedImageMessage : error.message
+  : error instanceof PhotoPreparationError && (error.code === "too_large" || error.code === "too_many_pixels")
+  ? error.message !== error.code ? error.message : "This photo is too large to prepare safely. Choose another photo."
+  : error instanceof PhotoPreparationError && (error.code === "decode_failed" || error.code === "encode_failed")
+  ? "This photo couldn’t be prepared on this device. Your current photo has not been replaced."
   : error instanceof StaffPhotoRequestError && error.status === 413
   ? "This image exceeds the safe full-resolution limit. Crop or recapture closer; it will not be reduced automatically."
   : error instanceof StaffPhotoRequestError && error.code === "auth"
@@ -72,7 +76,7 @@ export function GuidePhotos() {
     parseList: parseStaffPhotoListResponse,
   }), [session?.user.id]);
 
-  const load = useCallback(async (signal?: AbortSignal): Promise<boolean> => {
+  const load = useCallback(async (signal?: AbortSignal, expectedCoverVersion?: string): Promise<boolean> => {
     if (!UUID.test(guideId)) { setLoadState("error"); setMessage("Please try again."); setMessageIsError(true); return false; }
     setLoadState("loading"); setMessage(""); setMessageIsError(false);
     try {
@@ -86,6 +90,12 @@ export function GuidePhotos() {
       setPlacements(next);
       setSelectedId((current) => next.some((item) => item.id === current) ? current : next[0]?.id ?? "");
       setLoadState("ready");
+      if (expectedCoverVersion && !next.some((item) =>
+        item.kind === "residence_cover" && item.photo?.versionId === expectedCoverVersion)) {
+        setMessage("The upload responded, but the cover could not be confirmed. Reload before trying again.");
+        setMessageIsError(true);
+        return false;
+      }
       return true;
     } catch (error) {
       if (signal?.aborted || !alive.current) return false;
@@ -146,7 +156,7 @@ export function GuidePhotos() {
 
   async function chooseFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0]; event.target.value = "";
-    if (!file || !selected || !canWrite || !selected.uploadSupported) return;
+    if (!file || !selected || !canWrite || !selected.uploadSupported || actionController.current) return;
     const isFormulaLabel = selected.kind === "record_formula_label";
     setMessage(""); setMessageIsError(false); setProgress(isFormulaLabel ? "Checking original image." : "Preparing image…"); setPending(true);
     const controller = new AbortController(); actionController.current = controller;
@@ -158,14 +168,14 @@ export function GuidePhotos() {
         prepared = file;
       } else {
         prepared = await preparePhotoUpload(file, { signal: controller.signal });
-        if (prepared.type !== "image/webp" || prepared.size < 1 || prepared.size > MAX_UPLOAD_BYTES) throw new PhotoPreparationError("encode_failed");
+        if (!["image/webp", "image/jpeg", "image/png"].includes(prepared.type) || prepared.size < 1 || prepared.size > MAX_UPLOAD_BYTES) throw new PhotoPreparationError("encode_failed");
       }
       if (!alive.current || controller.signal.aborted) return;
       setProgress(isFormulaLabel ? "Uploading original for full-resolution processing." : "Uploading photo.");
-      await client.upload({ guideId, placement: selected.kind, locationId: selected.locationId, recordId: selected.recordId, attemptId: crypto.randomUUID(), image: prepared, signal: controller.signal });
+      const uploaded = await client.upload({ guideId, placement: selected.kind, locationId: selected.locationId, recordId: selected.recordId, attemptId: crypto.randomUUID(), image: prepared, signal: controller.signal });
       if (!alive.current || controller.signal.aborted) return;
       setProgress("Refreshing photo details…");
-      const refreshed = await load(controller.signal);
+      const refreshed = await load(controller.signal, selected.kind === "residence_cover" ? uploaded.versionId : undefined);
       const successMessage = photoMutationSuccessMessage(selected.title, "saved", refreshed);
       if (alive.current && successMessage) { setMessage(successMessage); setMessageIsError(false); }
     } catch (error) {
@@ -214,7 +224,7 @@ export function GuidePhotos() {
             {selected?.kind === "record_formula_label" ? <p className="my-4 border border-[#9b6b36]/30 bg-[#f0ece3] p-3 text-sm leading-6" role="status">{FORMULA_LABEL_UPLOAD_MODE ? "Add or replace the dedicated full-resolution paint-can sticker photo. Room photos are kept separate." : "Formula label photo pending. Saving remains disabled until a protected matching photo service is available. Room photos will never be used as a substitute."}</p> : null}
             {selected?.photo ? <dl><div><dt>Photo</dt><dd>Current version</dd></div>{previewInfo ? <><div><dt>Format</dt><dd>{previewInfo.mimeType.replace("image/", "").toUpperCase() || "Image"}</dd></div><div><dt>File size</dt><dd>{formatBytes(previewInfo.byteSize)}</dd></div></> : <div><dt>Preview</dt><dd>Loading…</dd></div>}</dl> : <p className="my-5 text-sm text-[#20211f]/60">Details appear here after a photo is added.</p>}
             {canWrite ? <>
-              <div className="c3-photo-guidance"><FileImage size={17}/><span>{selected?.kind === "record_formula_label" ? FORMULA_LABEL_FILE_HINT : ACCEPTED_FILE_HINT}<br/><strong>{selected?.kind === "record_formula_label" ? "Maximum 16 MiB · no client-side resizing" : "Prepared upload · 3 MiB"}</strong></span></div>
+              <div className="c3-photo-guidance"><FileImage size={17}/><span>{selected?.kind === "record_formula_label" ? FORMULA_LABEL_FILE_HINT : ACCEPTED_FILE_HINT}<br/><strong>{selected?.kind === "record_formula_label" ? "Maximum 16 MiB · no client-side resizing" : "Automatically resized before upload"}</strong></span></div>
               <input ref={fileInput} className="c3-file-input" type="file" accept={selected?.kind === "record_formula_label" ? "image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" : "image/*,.jpg,.jpeg,.png,.webp,.heic,.heif"} aria-label={`Choose photo for ${selected?.title ?? "placement"}`} onChange={(event) => void chooseFile(event)}/>
               <button className="c3-photo-button c3-photo-button--dark" disabled={pending || !selected || !selected.uploadSupported} onClick={() => fileInput.current?.click()} type="button"><Upload size={15}/>{selected?.photo ? "Replace photo" : "Add a photo"}</button>
               {selected?.photo ? <><button className="c3-photo-button c3-photo-button--quiet" disabled={pending || !previewUrl} onClick={(event) => { opener.current = event.currentTarget; setViewing(true); }} type="button">View full size</button><button className="c3-photo-button c3-photo-button--remove" disabled={pending} onClick={(event) => { opener.current = event.currentTarget; setConfirmDelete(true); }} type="button"><Trash2 size={14}/>Remove photo</button></> : null}

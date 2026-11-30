@@ -1,6 +1,8 @@
-const MAX_SOURCE_BYTES = 15 * 1024 * 1024;
+const MAX_SOURCE_BYTES = 64 * 1024 * 1024;
 const MAX_UPLOAD_BYTES = 3 * 1024 * 1024;
-const MAX_PIXELS = 20_000_000;
+const MAX_PIXELS = 50_000_000;
+const MAX_SOURCE_EDGE = 10_000;
+const RESIZE_ON_DECODE_PIXELS = 20_000_000;
 const MAX_EDGE = 2400;
 const PROCESSING_STEPS = [0.86, 0.78, 0.68, 0.58] as const;
 
@@ -22,7 +24,7 @@ const invalid = (): never => { throw new PhotoPreparationError("decode_failed");
 
 function checked(kind: ImageKind, width: number, height: number): Header {
   if (!width || !height) return invalid();
-  if (width * height > MAX_PIXELS) throw new PhotoPreparationError("too_many_pixels");
+  if (width * height > MAX_PIXELS || Math.max(width, height) > MAX_SOURCE_EDGE) throw new PhotoPreparationError("too_many_pixels");
   return { kind, width, height };
 }
 
@@ -103,7 +105,7 @@ function heifHeader(b: Uint8Array): Header | undefined {
   if (brands.includes("msf1")) throw new PhotoPreparationError("animated");
   let width = 0, height = 0;
   for (let p = 0; p + 20 <= b.length; p++) {
-    if (ascii(b, p + 4, 4) !== "ispe") continue;
+    if (b[p + 4] !== 0x69 || b[p + 5] !== 0x73 || b[p + 6] !== 0x70 || b[p + 7] !== 0x65) continue;
     const boxSize = be32(b, p);
     if (boxSize >= 20 && p + boxSize <= b.length) {
       width = Math.max(width, be32(b, p + 12)); height = Math.max(height, be32(b, p + 16));
@@ -127,8 +129,34 @@ function assertNotAborted(signal?: AbortSignal) {
   if (signal?.aborted) throw signal.reason ?? new DOMException("Photo preparation cancelled.", "AbortError");
 }
 
-async function toBlob(canvas: HTMLCanvasElement, quality: number) {
-  return new Promise<Blob>((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new PhotoPreparationError("encode_failed")), "image/webp", quality));
+async function toBlob(canvas: HTMLCanvasElement, type: string, quality: number) {
+  return new Promise<Blob | null>(resolve => canvas.toBlob(resolve, type, quality));
+}
+
+type DecodedPhoto = { source: CanvasImageSource; width: number; height: number; release(): void };
+
+async function decodePhotoElement(file: File, signal?: AbortSignal): Promise<DecodedPhoto> {
+  // Some Safari versions can display camera HEIC in <img> even when bitmap decoding fails.
+  const url = URL.createObjectURL(file.type ? file : file.slice(0, file.size, "image/heic"));
+  const img = new Image();
+  const release = () => { img.removeAttribute("src"); URL.revokeObjectURL(url); };
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const finish = (error?: unknown) => {
+        img.onload = img.onerror = null;
+        signal?.removeEventListener("abort", abort);
+        if (error) reject(error); else resolve();
+      };
+      const abort = () => finish(signal?.reason ?? new DOMException("Photo preparation cancelled.", "AbortError"));
+      if (signal?.aborted) { abort(); return; }
+      img.onload = () => finish();
+      img.onerror = () => finish(new PhotoPreparationError("decode_failed"));
+      signal?.addEventListener("abort", abort, { once: true });
+      img.src = url;
+    });
+    assertNotAborted(signal);
+    return { source: img, width: img.naturalWidth, height: img.naturalHeight, release };
+  } catch (error) { release(); throw error; }
 }
 
 /** Client preprocessing only. The server must independently decode and re-encode before storage/promotion. */
@@ -139,23 +167,33 @@ export async function preparePhotoUpload(file: File, options: { signal?: AbortSi
   try { header = await inspectSource(file); }
   catch (error) { assertNotAborted(signal); throw error; }
   assertNotAborted(signal);
-  let bitmap: ImageBitmap;
-  try { bitmap = await createImageBitmap(file, { imageOrientation: "from-image", colorSpaceConversion: "default" }); }
-  catch {
+  let decoded: DecodedPhoto;
+  try {
+    // Set only one dimension so browser orientation handling cannot stretch the photo.
+    const resize = header.width * header.height > RESIZE_ON_DECODE_PIXELS
+      ? (header.width >= header.height ? { resizeWidth: MAX_EDGE } : { resizeHeight: MAX_EDGE })
+      : {};
+    const bitmap = await createImageBitmap(file, { imageOrientation: "from-image", colorSpaceConversion: "default", ...resize, resizeQuality: "high" });
+    decoded = { source: bitmap, width: bitmap.width, height: bitmap.height, release: () => bitmap.close() };
+  } catch {
     assertNotAborted(signal);
-    if (header.kind === "heif") throw new PhotoPreparationError("unsupported", "This HEIC/HEIF photo can’t be opened in this browser. Export it as a JPG and try again.");
-    throw new PhotoPreparationError("decode_failed");
+    if (header.kind !== "heif") throw new PhotoPreparationError("decode_failed");
+    try { decoded = await decodePhotoElement(file, signal); }
+    catch {
+      assertNotAborted(signal);
+      throw new PhotoPreparationError("unsupported", "This browser could not open the HEIC photo. Try opening Paint Guide in Safari and selecting it again.");
+    }
   }
   try {
     assertNotAborted(signal);
-    if (!bitmap.width || !bitmap.height) throw new PhotoPreparationError("decode_failed");
-    if (bitmap.width * bitmap.height > MAX_PIXELS) throw new PhotoPreparationError("too_many_pixels");
-    let edge = Math.min(MAX_EDGE, Math.max(bitmap.width, bitmap.height));
+    if (!decoded.width || !decoded.height) throw new PhotoPreparationError("decode_failed");
+    if (decoded.width * decoded.height > MAX_PIXELS) throw new PhotoPreparationError("too_many_pixels");
+    let edge = Math.min(MAX_EDGE, Math.max(decoded.width, decoded.height));
     for (;;) {
       assertNotAborted(signal);
-      const scale = Math.min(1, edge / Math.max(bitmap.width, bitmap.height));
-      const width = Math.max(1, Math.round(bitmap.width * scale));
-      const height = Math.max(1, Math.round(bitmap.height * scale));
+      const scale = Math.min(1, edge / Math.max(decoded.width, decoded.height));
+      const width = Math.max(1, Math.round(decoded.width * scale));
+      const height = Math.max(1, Math.round(decoded.height * scale));
       const canvas = document.createElement("canvas");
       canvas.width = width; canvas.height = height;
       try {
@@ -164,18 +202,26 @@ export async function preparePhotoUpload(file: File, options: { signal?: AbortSi
         const contextColorSpace = context.getContextAttributes?.().colorSpace;
         if (contextColorSpace && contextColorSpace !== "srgb") throw new PhotoPreparationError("encode_failed");
         context.imageSmoothingEnabled = true; context.imageSmoothingQuality = "high";
-        context.drawImage(bitmap, 0, 0, width, height);
+        context.drawImage(decoded.source, 0, 0, width, height);
         for (const quality of PROCESSING_STEPS) {
           assertNotAborted(signal);
-          const blob = await toBlob(canvas, quality);
+          const webp = await toBlob(canvas, "image/webp", quality);
           assertNotAborted(signal);
-          if (blob.type !== "image/webp") throw new PhotoPreparationError("encode_failed");
-          if (blob.size <= MAX_UPLOAD_BYTES) return new File([blob], "photo.webp", { type: "image/webp", lastModified: Date.now() });
+          // Do not discard alpha on PNG/WebP when the browser lacks a WebP encoder.
+          const fallback = header.kind === "png" || header.kind === "webp" ? "image/png" : "image/jpeg";
+          const blob = webp?.type === "image/webp" ? webp
+            : webp?.type === fallback ? webp : await toBlob(canvas, fallback, quality);
+          assertNotAborted(signal);
+          if (!blob || !["image/webp", fallback].includes(blob.type) || !blob.size) throw new PhotoPreparationError("encode_failed");
+          const extension = blob.type === "image/jpeg" ? "jpg" : blob.type.slice(6);
+          if (blob.size <= MAX_UPLOAD_BYTES) return new File([blob], `photo.${extension}`, { type: blob.type, lastModified: Date.now() });
+          if (blob.type === "image/png") break; // PNG encoding does not use the quality setting.
         }
       } finally { canvas.width = 0; canvas.height = 0; }
       if (edge <= 480) break;
       edge = Math.max(480, Math.floor(edge * 0.75));
     }
     throw new PhotoPreparationError("encode_failed");
-  } finally { bitmap.close(); }
+  } finally { decoded.release(); }
 }
+
