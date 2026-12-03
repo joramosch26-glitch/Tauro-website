@@ -42,7 +42,6 @@ function jpegHeader(b: Uint8Array): Header | undefined {
     if (p + 2 > b.length) break;
     const length = be16(b, p);
     if (length < 2) return invalid();
-    if (marker === 0xe2 && length >= 6 && ascii(b, p + 2, 4) === "MPF\0") throw new PhotoPreparationError("animated");
     if ((marker >= 0xc0 && marker <= 0xc3) || (marker >= 0xc5 && marker <= 0xc7) || (marker >= 0xc9 && marker <= 0xcb) || (marker >= 0xcd && marker <= 0xcf)) {
       if (length < 7 || p + length > b.length) return invalid();
       if (dimensions) throw new PhotoPreparationError("animated");
