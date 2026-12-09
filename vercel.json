@@ -2,6 +2,11 @@
   "trailingSlash": false,
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "git": {
+    "deploymentEnabled": {
+      "marketing-lehi-seo-review": false
+    }
+  },
   "redirects": [
     {
       "source": "/:path+/",

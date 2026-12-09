@@ -77,7 +77,12 @@ export default function Services() {
           <div className="lg:col-span-6"><p className={`${eyebrow} mb-6 text-[#9a6a25]`}>04 <span className="ml-4">Custom homes & builder coordination</span></p><h2 id="coordination-heading" className={`${heading} max-w-lg text-slate-950`}>Part of the plan.<br />From the beginning.</h2></div>
           <div className="lg:col-span-5 lg:col-start-8">
             <p className="text-lg leading-8 text-slate-600">Early priming. Protected surfaces. A finish sequence that works with the other trades. We coordinate our work around the build, with clear communication from the initial walkthrough through final punch.</p>
-            <p className="mt-6 leading-7 text-slate-600">Interior painting, exterior painting, cabinetry, and wood finishes for custom homes and remodels across Utah County—including Orem, Provo, Lehi, American Fork, Pleasant Grove, Alpine, Highland, Saratoga Springs, Eagle Mountain, Mapleton, and Springville.</p>
+            <p className="mt-6 leading-7 text-slate-600">
+              Interior painting, exterior painting, cabinetry, and wood finishes for custom homes and remodels across Utah County, including Orem, Provo,{" "}
+              <Link to="/locations/lehi" className="text-slate-900 underline underline-offset-4">Lehi</Link>, American Fork, Pleasant Grove,{" "}
+              <Link to="/locations/alpine" className="text-slate-900 underline underline-offset-4">Alpine</Link>,{" "}
+              <Link to="/locations/highland" className="text-slate-900 underline underline-offset-4">Highland</Link>, Saratoga Springs, Eagle Mountain, Mapleton, and Springville.
+            </p>
             <Link to="/locations" className={`${textLink} mt-6 text-slate-900`}>Explore our service areas <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" /></Link>
           </div>
         </div>
