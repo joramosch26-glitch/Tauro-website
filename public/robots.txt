@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /jarvis
+Disallow: /jarvis.html
 
 Sitemap: https://www.tauropainting.com/sitemap.xml
