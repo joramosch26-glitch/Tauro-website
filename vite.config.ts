@@ -28,6 +28,7 @@ export default defineConfig(({ mode }) => {
         input: {
           main: path.resolve(__dirname, "index.html"),
           "paint-guide": path.resolve(__dirname, "paint-guide.html"),
+          jarvis: path.resolve(__dirname, "jarvis.html"),
         },
       },
     },

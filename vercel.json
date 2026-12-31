@@ -17,6 +17,10 @@
     {
       "source": "/paint-guide/:path*",
       "destination": "/paint-guide.html"
+    },
+    {
+      "source": "/jarvis",
+      "destination": "/jarvis.html"
     }
   ]
 }
