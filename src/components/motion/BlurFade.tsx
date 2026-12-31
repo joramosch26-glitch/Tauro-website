@@ -20,8 +20,8 @@ export function BlurFade({
   children,
   className,
   delay = 0,
-  duration = 0.45,
-  offset = 14,
+  duration = 0.55,
+  offset = 28,
   direction = "up",
   inView = true,
 }: BlurFadeProps) {

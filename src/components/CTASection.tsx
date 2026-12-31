@@ -1,6 +1,7 @@
 import { ArrowRight, Phone } from "lucide-react";
 import { BlurFade } from "@/components/motion/BlurFade";
 import { ShimmerLink } from "@/components/motion/ShimmerLink";
+import { Magnetic } from "@/components/motion/Magnetic";
 
 export default function CTASection() {
   return (
@@ -22,9 +23,11 @@ export default function CTASection() {
           Share the project details, request an on-site walkthrough, or call us to talk through your next custom home or residential project.
         </p>
         <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-          <ShimmerLink to="/contact" background="#ffffff" shimmerColor="#9a6a25" className="text-slate-950">
-            Request a walkthrough <ArrowRight className="h-4 w-4" />
-          </ShimmerLink>
+          <Magnetic>
+            <ShimmerLink to="/contact" background="#ffffff" shimmerColor="#9a6a25" className="text-slate-950">
+              Request a walkthrough <ArrowRight className="h-4 w-4" />
+            </ShimmerLink>
+          </Magnetic>
           <a
             href="tel:8019289520"
             className="inline-flex items-center justify-center gap-2 border border-white/35 px-7 py-4 text-sm font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-white hover:text-slate-950"

@@ -1,8 +1,11 @@
 import { ArrowDown, ArrowRight, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { SplitHeadline } from "@/components/motion/SplitHeadline";
 import { ShimmerLink } from "@/components/motion/ShimmerLink";
-import HeroParticles from "@/components/motion/HeroParticles";
+import HeroAtmosphere from "@/components/motion/HeroAtmosphere";
+import { RotatingAccent } from "@/components/motion/RotatingAccent";
+import { Magnetic } from "@/components/motion/Magnetic";
 
 const proof = [
   "Custom homes",
@@ -12,21 +15,27 @@ const proof = [
 ];
 
 export default function HeroSection() {
+  const reducedMotion = useReducedMotion();
+  const { scrollY } = useScroll();
+  const imageY = useTransform(scrollY, [0, 700], [0, 140]);
+  const imageScale = useTransform(scrollY, [0, 700], [1.08, 1.18]);
+
   return (
-    <section id="home" className="relative min-h-[94vh] lg:min-h-screen overflow-hidden bg-slate-950">
-      <img
+    <section id="home" className="relative min-h-[94vh] overflow-hidden bg-slate-950 lg:min-h-screen">
+      <motion.img
         src="/tauro/hero-custom-home.webp"
         alt="High-end custom home interior finished by Tauro Painting in Utah"
-        className="absolute inset-0 h-full w-full object-cover object-center"
+        className="absolute inset-0 h-[120%] w-full object-cover object-center"
         fetchPriority="high"
+        style={reducedMotion ? undefined : { y: imageY, scale: imageScale }}
       />
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,12,17,0.88)_0%,rgba(8,12,17,0.66)_38%,rgba(8,12,17,0.18)_72%,rgba(8,12,17,0.08)_100%)]" />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,12,17,0.42)_0%,transparent_34%,rgba(8,12,17,0.66)_100%)]" />
-      <HeroParticles />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,12,17,0.82)_0%,rgba(8,12,17,0.52)_42%,rgba(8,12,17,0.16)_74%,rgba(8,12,17,0.08)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,12,17,0.28)_0%,transparent_34%,rgba(8,12,17,0.62)_100%)]" />
+      <HeroAtmosphere />
 
-      <div className="relative z-10 mx-auto flex min-h-[94vh] lg:min-h-screen max-w-7xl items-end px-6 pb-14 pt-36 lg:px-8 lg:pb-20">
+      <div className="relative z-10 mx-auto flex min-h-[94vh] max-w-7xl items-end px-6 pb-14 pt-36 lg:min-h-screen lg:px-8 lg:pb-20">
         <div className="w-full">
-          <div className="max-w-4xl">
+          <div className="max-w-4xl rounded-[1.5rem] border border-white/20 bg-slate-950/35 p-5 shadow-[0_20px_80px_rgba(0,0,0,0.28)] backdrop-blur-md sm:p-8">
             <p className="mb-6 text-xs font-semibold uppercase tracking-[0.34em] text-white/70 sm:text-sm">
               High-end painting & custom finishes · Utah
             </p>
@@ -36,9 +45,11 @@ export default function HeroSection() {
               className="max-w-4xl text-[3.35rem] font-semibold leading-[0.95] tracking-[-0.045em] text-white sm:text-7xl lg:text-[6.4rem]"
               lines={[
                 { text: "Finishes worthy" },
-                { text: "of the home.", className: "block text-white/[0.72]" },
+                { text: "of the home.", className: "gradient-text block" },
               ]}
             />
+
+            <RotatingAccent />
 
             <p className="mt-7 max-w-2xl text-base leading-7 text-white/[0.78] sm:text-lg sm:leading-8">
               Precision painting, cabinetry, woodwork, and exterior finishes for custom homes,
@@ -46,15 +57,17 @@ export default function HeroSection() {
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <ShimmerLink
-                to="/contact"
-                background="#ffffff"
-                shimmerColor="#c5a374"
-                className="text-slate-950 hover:text-slate-950"
-              >
-                Request a walkthrough
-                <ArrowRight className="h-4 w-4" />
-              </ShimmerLink>
+              <Magnetic>
+                <ShimmerLink
+                  to="/contact"
+                  background="#ffffff"
+                  shimmerColor="#c5a374"
+                  className="text-slate-950 hover:text-slate-950"
+                >
+                  Request a walkthrough
+                  <ArrowRight className="h-4 w-4" />
+                </ShimmerLink>
+              </Magnetic>
               <Link
                 to="/projects"
                 className="inline-flex items-center justify-center border border-white/35 bg-white/5 px-7 py-4 text-sm font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm transition hover:bg-white hover:text-slate-950"

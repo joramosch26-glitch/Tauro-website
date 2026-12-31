@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import { BlurFade } from "@/components/motion/BlurFade";
+import { ParallaxImage } from "@/components/motion/ParallaxImage";
 
 const standards = [
   "Early priming coordination before finish carpentry and flooring when the project allows it",
@@ -13,11 +14,12 @@ export default function StandardSection() {
     <section className="overflow-hidden bg-slate-950 text-white">
       <div className="grid lg:min-h-[760px] lg:grid-cols-2">
         <div className="relative min-h-[520px] lg:min-h-full">
-          <img
+          <ParallaxImage
             src="/tauro/coffered-ceiling.webp"
             alt="Detailed custom ceiling finish by Tauro Painting"
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover"
+            strength={64}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" />
         </div>

@@ -2,6 +2,8 @@ import { ArrowUpRight, Instagram } from "lucide-react";
 import { Link } from "react-router-dom";
 import { BlurFade } from "@/components/motion/BlurFade";
 import { SplitHeadline } from "@/components/motion/SplitHeadline";
+import { ParallaxImage } from "@/components/motion/ParallaxImage";
+import { BorderBeam } from "@/components/motion/BorderBeam";
 
 const projects = [
   {
@@ -102,12 +104,13 @@ export default function ProjectsSection({
               className={project.className}
             >
               <article className={`group relative overflow-hidden bg-slate-200 ${project.height}`}>
-                <img
+                {index === 0 ? <BorderBeam /> : null}
+                <ParallaxImage
                   src={project.image}
                   alt={project.alt ?? `${project.title} by Tauro Painting`}
                   loading={prioritizeFirstImage && index === 0 ? "eager" : "lazy"}
                   fetchPriority={prioritizeFirstImage && index === 0 ? "high" : undefined}
-                  className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                  className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.06]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6 transition-transform duration-300 group-hover:-translate-y-1 sm:p-8">

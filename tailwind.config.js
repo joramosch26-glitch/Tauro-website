@@ -85,6 +85,14 @@ module.exports = {
           from: { transform: "translateX(0)" },
           to: { transform: "translateX(calc(-100% - 2.5rem))" },
         },
+        "border-beam": {
+          from: { transform: "rotate(0deg)" },
+          to: { transform: "rotate(360deg)" },
+        },
+        "ken-burns": {
+          "0%": { transform: "scale(1.04) translate3d(0, 0, 0)" },
+          "100%": { transform: "scale(1.12) translate3d(-1.5%, -1%, 0)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -93,6 +101,8 @@ module.exports = {
         "shimmer-slide": "shimmer-slide var(--speed) ease-in-out infinite alternate",
         "spin-around": "spin-around calc(var(--speed) * 2) infinite linear",
         marquee: "marquee 38s linear infinite",
+        "border-beam": "border-beam 5.5s linear infinite",
+        "ken-burns": "ken-burns 18s ease-in-out infinite alternate",
       },
     },
   },

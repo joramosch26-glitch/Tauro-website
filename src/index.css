@@ -85,9 +85,16 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-shimmer-slide,
-  .animate-spin-around {
+  .animate-spin-around,
+  .animate-border-beam,
+  .animate-ken-burns {
     animation: none !important;
   }
+}
+
+html.tauro-cursor-none,
+html.tauro-cursor-none * {
+  cursor: none !important;
 }
 
 /* Smooth hover transitions */

@@ -27,7 +27,7 @@ export default function AboutSection() {
           <BlurFade className="lg:col-span-5 lg:col-start-8" direction="right" delay={0.08}>
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#9a6a25]">About Tauro</p>
             <h2 className="text-4xl font-semibold tracking-[-0.04em] text-slate-950 sm:text-5xl">
-              A painting partner for projects where details matter.
+              A painting partner for projects where <span className="gradient-text">details matter.</span>
             </h2>
             <p className="mt-6 text-lg leading-8 text-slate-600">
               Tauro Painting is a Utah-based painting company focused on custom homes, premium new construction,

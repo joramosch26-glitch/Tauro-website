@@ -36,6 +36,8 @@ import NotFound from "./pages/NotFound";
 
 import AutoReveal from "./components/AutoReveal";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
+import { PageTransition } from "./components/motion/PageTransition";
+import { DesktopCursor } from "./components/motion/DesktopCursor";
 
 import {
   Phone,
@@ -247,6 +249,7 @@ function App() {
       </a>
       {/* Auto-reveal styles + behavior (scoped to <main>) */}
       <AutoReveal />
+      <DesktopCursor />
 
       {/* Navigation */}
       <nav
@@ -383,6 +386,7 @@ function App() {
 
       {/* Routes */}
       <main id="main-content" tabIndex={-1} className={isHome ? "" : "pt-28"}>
+        <PageTransition>
         <Routes>
           <Route path="/" element={<HomeRoute />} />
           <Route path="/services" element={<Services />} />
@@ -407,6 +411,7 @@ function App() {
           <Route path="/locations/park-city-deer-valley" element={<ParkCityDeerValley />} />
           <Route path="/locations" element={<Locations />} />
         </Routes>
+        </PageTransition>
       </main>
 
       {/* Footer (global) */}

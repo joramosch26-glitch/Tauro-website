@@ -73,11 +73,11 @@ export function SplitHeadline({
                 <motion.span
                   key={`${line.text}-${item.word}-${index}`}
                   className="inline-block pr-[0.28em]"
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, y: 28, filter: "blur(10px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                   transition={{
-                    duration: 0.48,
-                    delay: 0.05 + delayIndex * 0.045,
+                    duration: 0.62,
+                    delay: 0.08 + delayIndex * 0.07,
                     ease: [0.16, 1, 0.3, 1],
                   }}
                 >

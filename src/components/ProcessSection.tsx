@@ -112,7 +112,7 @@ export default function ProcessSection() {
                       className="group rounded-2xl border border-slate-200 bg-slate-50/40 p-6 hover:bg-white hover:shadow-sm transition-all"
                     >
                       <div className="flex items-start gap-4">
-                        <div className="h-11 w-11 rounded-2xl bg-[#9a6a25]/10 border border-[#9a6a25]/20 flex items-center justify-center">
+                        <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#9a6a25]/20 bg-[#9a6a25]/10 transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-6">
                           <Icon className="h-5 w-5 text-[#9a6a25]" />
                         </div>
 
