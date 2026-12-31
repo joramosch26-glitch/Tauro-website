@@ -1,5 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { SplitHeadline } from "@/components/motion/SplitHeadline";
+import { ShimmerLink } from "@/components/motion/ShimmerLink";
+import { BlurFade } from "@/components/motion/BlurFade";
 
 const stages = [
   { title: "Understand the intent", text: "We start with a walkthrough of the surfaces, architectural details, lighting, and expectations. A clear scope connects the designer's vision with the builder's plan." },
@@ -19,7 +22,7 @@ export default function About() {
             <p className={`${eyebrow} mb-8 flex items-center gap-3 text-[#9a6a25]`}>
               <span aria-hidden="true" className="h-px w-8 bg-[#a64036]" /> About Tauro
             </p>
-            <h1 id="about-heading" className="text-5xl font-semibold leading-[0.98] tracking-[-0.045em] text-slate-950 sm:text-7xl lg:text-[5.5rem]">Built around<br />the finish.</h1>
+            <SplitHeadline id="about-heading" className="text-5xl font-semibold leading-[0.98] tracking-[-0.045em] text-slate-950 sm:text-7xl lg:text-[5.5rem]" lines={[{ text: "Built around" }, { text: "the finish.", className: "block" }]} />
             <p className="mt-8 max-w-md text-xl leading-8 text-slate-700">We work where craftsmanship, sequencing, and detail matter.</p>
             <p className="mt-6 max-w-md leading-8 text-slate-600">Tauro Painting is a Utah-based finishing partner for custom home builders, designers, and discerning homeowners. Our work connects detailed preparation with the finish quality a demanding home deserves.</p>
           </div>
@@ -33,13 +36,13 @@ export default function About() {
       <section aria-labelledby="partner-heading" className="bg-white py-20 lg:py-28">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-12 lg:px-8">
           <p className={`${eyebrow} text-[#9a6a25] lg:col-span-3`}>A finishing partner</p>
-          <div className="lg:col-span-9">
+          <BlurFade className="lg:col-span-9">
             <h2 id="partner-heading" className={`${heading} max-w-3xl text-slate-950`}>Every surface belongs<br className="hidden sm:block" /> to a larger vision.</h2>
             <div className="mt-8 grid gap-6 text-base leading-8 text-slate-600 sm:grid-cols-2 sm:gap-10">
               <p>In a custom home, a wall is never just a wall. It meets a carefully built ceiling, a run of cabinetry, a stained door, or a piece of architectural woodwork. The finish needs to respect those relationships.</p>
               <p>We bring that understanding to high-end custom homes, premium new construction, and residential remodels in Utah County. For us, house painting means carrying a consistent standard across the details—not just covering the surfaces.</p>
             </div>
-          </div>
+          </BlurFade>
         </div>
       </section>
 
@@ -95,7 +98,7 @@ export default function About() {
           <p className={`${eyebrow} mb-6 text-[#c5a374]`}>Start with a conversation</p>
           <h2 id="about-cta" className={`${heading} lg:text-6xl`}>Let's talk about<br />the home you're building.</h2>
           <p className="mx-auto mt-7 max-w-xl text-lg leading-8 text-white/70">Bring us into the details. We can walk the project, understand the scope, and talk through the finish.</p>
-          <Link to="/contact" className="mt-9 inline-flex min-h-14 items-center justify-center gap-4 bg-white px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-slate-950 transition-colors hover:bg-[#c5a374] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Request a Walkthrough <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" /></Link>
+          <ShimmerLink to="/contact" background="#ffffff" shimmerColor="#9a6a25" className="mt-9 min-h-14 px-6 py-4 text-xs tracking-[0.12em] text-slate-950">Request a Walkthrough <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" /></ShimmerLink>
         </div>
       </section>
     </div>

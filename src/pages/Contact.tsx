@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import SubmissionError from "@/components/SubmissionError";
 import { LeadSubmissionError, submitLeadInquiry } from "@/lib/lead-submission";
+import { SplitHeadline } from "@/components/motion/SplitHeadline";
 
 const contactDetails = [
   { label: "Phone", value: "(801) 928-9520", href: "tel:8019289520" },
@@ -108,13 +109,11 @@ export default function Contact() {
               <span aria-hidden="true" className="h-px w-8 bg-[#a64036]" />
               Start a conversation
             </p>
-            <h1
+            <SplitHeadline
               id="contact-heading"
               className="text-5xl font-semibold leading-[0.98] tracking-[-0.045em] sm:text-7xl lg:text-[5.5rem]"
-            >
-              Let&apos;s walk<br />
-              the project.
-            </h1>
+              lines={[{ text: "Let's walk" }, { text: "the project.", className: "block" }]}
+            />
             <p className="mt-8 max-w-xl text-lg leading-8 text-white/75">
               Tell us where the project stands, what finishes are involved, and when
               you need us on site.

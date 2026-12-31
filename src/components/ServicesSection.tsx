@@ -1,5 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "motion/react";
+import { BlurFade } from "@/components/motion/BlurFade";
 
 const services = [
   {
@@ -29,10 +31,12 @@ const services = [
 ];
 
 export default function ServicesSection() {
+  const reducedMotion = useReducedMotion();
+
   return (
     <section id="services" className="bg-[#f5f3ee] py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="mb-14 grid gap-8 lg:grid-cols-12 lg:items-end">
+        <BlurFade className="mb-14 grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#9a6a25]">
               What we do
@@ -47,28 +51,34 @@ export default function ServicesSection() {
               protecting the schedule while holding the finish to a higher standard.
             </p>
           </div>
-        </div>
+        </BlurFade>
 
         <div className="grid gap-5 lg:grid-cols-3">
-          {services.map((service) => (
-            <article key={service.title} className="group overflow-hidden bg-white">
-              <div className="relative aspect-[4/5] overflow-hidden bg-slate-200">
-                <img
-                  src={service.image}
-                  alt={service.alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.035]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent" />
-                <p className="absolute left-6 top-6 text-xs font-semibold uppercase tracking-[0.22em] text-white/80">
-                  {service.eyebrow}
-                </p>
-              </div>
-              <div className="p-7 lg:p-8">
-                <h3 className="text-2xl font-semibold tracking-[-0.025em] text-slate-950">{service.title}</h3>
-                <p className="mt-3 leading-7 text-slate-600">{service.description}</p>
-              </div>
-            </article>
+          {services.map((service, index) => (
+            <BlurFade key={service.title} delay={index * 0.08} className="h-full">
+              <motion.article
+                className="group h-full overflow-hidden bg-white"
+                whileHover={reducedMotion ? undefined : { y: -6 }}
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <div className="relative aspect-[4/5] overflow-hidden bg-slate-200">
+                  <img
+                    src={service.image}
+                    alt={service.alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.035]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent" />
+                  <p className="absolute left-6 top-6 text-xs font-semibold uppercase tracking-[0.22em] text-white/80">
+                    {service.eyebrow}
+                  </p>
+                </div>
+                <div className="p-7 lg:p-8">
+                  <h3 className="text-2xl font-semibold tracking-[-0.025em] text-slate-950">{service.title}</h3>
+                  <p className="mt-3 leading-7 text-slate-600">{service.description}</p>
+                </div>
+              </motion.article>
+            </BlurFade>
           ))}
         </div>
 

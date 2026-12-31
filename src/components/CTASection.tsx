@@ -1,5 +1,6 @@
 import { ArrowRight, Phone } from "lucide-react";
-import { Link } from "react-router-dom";
+import { BlurFade } from "@/components/motion/BlurFade";
+import { ShimmerLink } from "@/components/motion/ShimmerLink";
 
 export default function CTASection() {
   return (
@@ -12,7 +13,7 @@ export default function CTASection() {
         className="absolute inset-0 h-full w-full object-cover opacity-25"
       />
       <div className="absolute inset-0 bg-slate-950/65" />
-      <div className="relative z-10 mx-auto max-w-5xl px-6 text-center lg:px-8">
+      <BlurFade className="relative z-10 mx-auto max-w-5xl px-6 text-center lg:px-8">
         <p className="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-[#c5a374]">Start the conversation</p>
         <h2 className="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl lg:text-6xl">
           Building something that deserves a better finish?
@@ -21,12 +22,9 @@ export default function CTASection() {
           Share the project details, request an on-site walkthrough, or call us to talk through your next custom home or residential project.
         </p>
         <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link
-            to="/contact"
-            className="inline-flex items-center justify-center gap-2 bg-white px-7 py-4 text-sm font-semibold uppercase tracking-[0.12em] text-slate-950 transition hover:bg-[#c5a374]"
-          >
+          <ShimmerLink to="/contact" background="#ffffff" shimmerColor="#9a6a25" className="text-slate-950">
             Request a walkthrough <ArrowRight className="h-4 w-4" />
-          </Link>
+          </ShimmerLink>
           <a
             href="tel:8019289520"
             className="inline-flex items-center justify-center gap-2 border border-white/35 px-7 py-4 text-sm font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-white hover:text-slate-950"
@@ -34,7 +32,7 @@ export default function CTASection() {
             <Phone className="h-4 w-4" /> (801) 928-9520
           </a>
         </div>
-      </div>
+      </BlurFade>
     </section>
   );
 }

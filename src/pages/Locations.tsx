@@ -1,5 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { SplitHeadline } from "@/components/motion/SplitHeadline";
+import { ShimmerLink } from "@/components/motion/ShimmerLink";
+import { Marquee } from "@/components/motion/Marquee";
 
 const eyebrow = "text-xs font-semibold uppercase tracking-[0.24em]";
 const textLink = "inline-flex min-h-11 items-center gap-4 border-b border-current py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors hover:text-[#c5a374] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4";
@@ -38,9 +41,17 @@ export default function Locations() {
     <div>
       <section aria-labelledby="locations-heading" className="bg-slate-950 text-white">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-12 lg:items-end lg:gap-16 lg:px-8 lg:py-24">
-          <div className="lg:col-span-8"><p className={`${eyebrow} mb-7 flex items-center gap-3 text-[#c5a374]`}><span aria-hidden="true" className="h-px w-8 bg-[#a64036]" />Where Tauro works</p><h1 id="locations-heading" className="max-w-4xl text-5xl font-semibold leading-[0.98] tracking-[-0.045em] sm:text-7xl lg:text-[5.5rem]">Built for the places<br />where detail matters.</h1></div>
+          <div className="lg:col-span-8"><p className={`${eyebrow} mb-7 flex items-center gap-3 text-[#c5a374]`}><span aria-hidden="true" className="h-px w-8 bg-[#a64036]" />Where Tauro works</p><SplitHeadline id="locations-heading" className="max-w-4xl text-5xl font-semibold leading-[0.98] tracking-[-0.045em] sm:text-7xl lg:text-[5.5rem]" lines={[{ text: "Built for the places" }, { text: "where detail matters.", className: "block" }]} /></div>
           <p className="max-w-md text-lg leading-8 text-white/75 lg:col-span-4">Premium residential finishing for custom homes across Utah County and select mountain communities—where builders, designers, materials, and sequencing demand close attention.</p>
         </div>
+      </section>
+
+      <section aria-label="Service area names" className="border-y border-slate-200 bg-white py-5">
+        <Marquee className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">
+          {coverage.map((area) => (
+            <span key={area.label} className="whitespace-nowrap">{area.label}</span>
+          ))}
+        </Marquee>
       </section>
 
       <section aria-labelledby="flagship-markets-heading" className="bg-[#f5f3ee] py-20 lg:py-28">
@@ -66,7 +77,7 @@ export default function Locations() {
       </section>
 
       <section aria-labelledby="locations-cta-heading" className="bg-[#f5f3ee] py-20 lg:py-28">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-10 px-6 lg:flex-row lg:items-end lg:px-8"><div><p className={`${eyebrow} mb-5 text-[#9a6a25]`}>A project in mind?</p><h2 id="locations-cta-heading" className="max-w-2xl text-4xl font-semibold leading-[1.08] tracking-[-0.04em] text-slate-950 sm:text-5xl">Let&apos;s walk the project before the sequence gets complicated.</h2></div><Link to="/contact" className="inline-flex min-h-14 w-full items-center justify-center gap-5 bg-slate-950 px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#9a6a25] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 lg:w-auto">Request a walkthrough <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></Link></div>
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-10 px-6 lg:flex-row lg:items-end lg:px-8"><div><p className={`${eyebrow} mb-5 text-[#9a6a25]`}>A project in mind?</p><h2 id="locations-cta-heading" className="max-w-2xl text-4xl font-semibold leading-[1.08] tracking-[-0.04em] text-slate-950 sm:text-5xl">Let&apos;s walk the project before the sequence gets complicated.</h2></div><ShimmerLink to="/contact" background="#0f172a" shimmerColor="#c5a374" className="min-h-14 w-full px-6 py-4 text-xs tracking-[0.12em] text-white lg:w-auto">Request a walkthrough <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></ShimmerLink></div>
       </section>
     </div>
   );

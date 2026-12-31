@@ -1,4 +1,5 @@
 import { ClipboardCheck, FileText, ShieldCheck, Sparkles } from "lucide-react";
+import { BlurFade } from "@/components/motion/BlurFade";
 
 const steps = [
   {
@@ -32,7 +33,7 @@ export default function ProcessSection() {
     <section id="process" className="relative bg-white py-24 lg:py-28">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10 mb-14">
+        <BlurFade className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10 mb-14">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-xs tracking-[0.22em] uppercase text-slate-700">
               Our Process
@@ -63,7 +64,7 @@ export default function ProcessSection() {
               Clear scope, protected spaces, clean execution, and a final walkthrough.
             </p>
           </div>
-        </div>
+        </BlurFade>
 
         {/* Split layout with image */}
         <div className="grid lg:grid-cols-12 gap-10 items-stretch">
@@ -102,11 +103,12 @@ export default function ProcessSection() {
           <div className="lg:col-span-7">
             <div className="h-full rounded-3xl border border-slate-200 bg-white shadow-sm p-8 lg:p-10">
               <div className="grid sm:grid-cols-2 gap-6">
-                {steps.map((s) => {
+                {steps.map((s, index) => {
                   const Icon = s.icon;
                   return (
-                    <div
+                    <BlurFade
                       key={s.title}
+                      delay={index * 0.06}
                       className="group rounded-2xl border border-slate-200 bg-slate-50/40 p-6 hover:bg-white hover:shadow-sm transition-all"
                     >
                       <div className="flex items-start gap-4">
@@ -129,7 +131,7 @@ export default function ProcessSection() {
                           {s.meta}
                         </span>
                       </div>
-                    </div>
+                    </BlurFade>
                   );
                 })}
               </div>

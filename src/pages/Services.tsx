@@ -1,5 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { SplitHeadline } from "@/components/motion/SplitHeadline";
+import { ShimmerLink } from "@/components/motion/ShimmerLink";
+import { BlurFade } from "@/components/motion/BlurFade";
 
 const services = [
   { label: "Interior painting", title: "A considered finish. In every room.", image: "interior-open-plan.webp", alt: "Custom home interior with carefully finished walls, ceilings, and millwork by Tauro Painting", description: "Light reveals everything. We prepare and finish walls, ceilings, trim, and doors with the consistency that custom homes demand—from the first coat of primer to the final detail.", details: ["Walls & ceilings", "Trim & interior doors", "New construction & remodels"] },
@@ -16,7 +19,7 @@ export default function Services() {
         <div className="mx-auto grid max-w-7xl gap-10 px-6 pb-12 pt-12 lg:grid-cols-12 lg:items-end lg:px-8 lg:pb-16 lg:pt-16">
           <div className="lg:col-span-8">
             <p className={`${eyebrow} mb-7 flex items-center gap-3 text-white/65`}><span aria-hidden="true" className="h-px w-8 bg-[#a64036]" />Our expertise</p>
-            <h1 id="services-heading" className="max-w-3xl text-5xl font-semibold leading-[0.98] tracking-[-0.045em] sm:text-7xl lg:text-[5.5rem]">Built for<br />custom homes.</h1>
+            <SplitHeadline id="services-heading" className="max-w-3xl text-5xl font-semibold leading-[0.98] tracking-[-0.045em] sm:text-7xl lg:text-[5.5rem]" lines={[{ text: "Built for" }, { text: "custom homes.", className: "block" }]} />
           </div>
           <div className="lg:col-span-4 lg:pb-1">
             <p className="max-w-md text-lg leading-8 text-white/75">Precision finishing systems for interiors, exteriors, cabinetry, and architectural woodwork.</p>
@@ -32,10 +35,10 @@ export default function Services() {
       <section aria-labelledby="approach-heading" className="bg-[#f5f3ee] py-20 lg:py-28">
         <div className="mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-12 lg:px-8">
           <p className={`${eyebrow} text-[#9a6a25] lg:col-span-3`}>The finish is in the details</p>
-          <div className="lg:col-span-9">
+          <BlurFade className="lg:col-span-9">
             <h2 id="approach-heading" className={`${heading} text-slate-950`}>One standard.<br />Every surface.</h2>
             <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-600">Our house painting work in Utah County starts long before the finish coat. We coordinate with builders, designers, and homeowners to bring preparation, material selection, and precise execution into one considered process.</p>
-          </div>
+          </BlurFade>
         </div>
       </section>
 
@@ -87,7 +90,7 @@ export default function Services() {
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-10 px-6 lg:flex-row lg:items-end lg:px-8">
           <div><p className={`${eyebrow} mb-5 text-[#9a6a25]`}>Let's talk about your project</p><h2 id="services-cta" className={`${heading} max-w-2xl text-slate-950`}>The right finish starts<br className="hidden sm:block" /> with a conversation.</h2></div>
           <div className="flex w-full shrink-0 flex-col items-start gap-5 lg:w-auto">
-            <Link to="/contact" className="inline-flex min-h-14 w-full items-center justify-center gap-5 bg-slate-950 px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#9a6a25] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 lg:w-auto">Request a walkthrough <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" /></Link>
+            <ShimmerLink to="/contact" background="#0f172a" shimmerColor="#c5a374" className="min-h-14 w-full px-6 py-4 text-xs tracking-[0.12em] text-white lg:w-auto">Request a walkthrough <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" /></ShimmerLink>
             <Link to="/projects" className={textLink}>See the work <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" /></Link>
           </div>
         </div>

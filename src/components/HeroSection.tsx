@@ -1,5 +1,8 @@
 import { ArrowDown, ArrowRight, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
+import { SplitHeadline } from "@/components/motion/SplitHeadline";
+import { ShimmerLink } from "@/components/motion/ShimmerLink";
+import HeroParticles from "@/components/motion/HeroParticles";
 
 const proof = [
   "Custom homes",
@@ -19,6 +22,7 @@ export default function HeroSection() {
       />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,12,17,0.88)_0%,rgba(8,12,17,0.66)_38%,rgba(8,12,17,0.18)_72%,rgba(8,12,17,0.08)_100%)]" />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,12,17,0.42)_0%,transparent_34%,rgba(8,12,17,0.66)_100%)]" />
+      <HeroParticles />
 
       <div className="relative z-10 mx-auto flex min-h-[94vh] lg:min-h-screen max-w-7xl items-end px-6 pb-14 pt-36 lg:px-8 lg:pb-20">
         <div className="w-full">
@@ -27,10 +31,14 @@ export default function HeroSection() {
               High-end painting & custom finishes · Utah
             </p>
 
-            <h1 className="max-w-4xl text-[3.35rem] font-semibold leading-[0.95] tracking-[-0.045em] text-white sm:text-7xl lg:text-[6.4rem]">
-              Finishes worthy
-              <span className="block text-white/[0.72]">of the home.</span>
-            </h1>
+            <SplitHeadline
+              as="h1"
+              className="max-w-4xl text-[3.35rem] font-semibold leading-[0.95] tracking-[-0.045em] text-white sm:text-7xl lg:text-[6.4rem]"
+              lines={[
+                { text: "Finishes worthy" },
+                { text: "of the home.", className: "block text-white/[0.72]" },
+              ]}
+            />
 
             <p className="mt-7 max-w-2xl text-base leading-7 text-white/[0.78] sm:text-lg sm:leading-8">
               Precision painting, cabinetry, woodwork, and exterior finishes for custom homes,
@@ -38,13 +46,15 @@ export default function HeroSection() {
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link
+              <ShimmerLink
                 to="/contact"
-                className="inline-flex items-center justify-center gap-2 bg-white px-7 py-4 text-sm font-semibold uppercase tracking-[0.12em] text-slate-950 transition hover:bg-[#c5a374]"
+                background="#ffffff"
+                shimmerColor="#c5a374"
+                className="text-slate-950 hover:text-slate-950"
               >
                 Request a walkthrough
                 <ArrowRight className="h-4 w-4" />
-              </Link>
+              </ShimmerLink>
               <Link
                 to="/projects"
                 className="inline-flex items-center justify-center border border-white/35 bg-white/5 px-7 py-4 text-sm font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm transition hover:bg-white hover:text-slate-950"

@@ -49,8 +49,6 @@ export default function AutoReveal() {
     let motionFrame = 0;
     let observeFrame = 0;
     let scrollFrame = 0;
-    let observer: IntersectionObserver;
-
     const isEligible = (element: Element) => {
       if (!(element instanceof HTMLElement)) return false;
       if (element.dataset.noReveal === "true") return false;
@@ -60,11 +58,11 @@ export default function AutoReveal() {
       return width >= 8 && height >= 8;
     };
 
-    const reveal = (element: HTMLElement) => {
+    function reveal(element: HTMLElement) {
       element.classList.add(VISIBLE_CLASS);
       pending.delete(element);
       observer.unobserve(element);
-    };
+    }
 
     const revealApproachingTargets = () => {
       const revealBoundary = window.innerHeight * 0.8;
@@ -89,7 +87,7 @@ export default function AutoReveal() {
       });
     };
 
-    observer = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
@@ -179,23 +177,23 @@ export default function AutoReveal() {
       {`
         .auto-reveal {
           opacity: 0;
-          transform: translate3d(0, 40px, 0);
+          transform: translate3d(0, 18px, 0);
         }
         .auto-reveal.auto-reveal-slide-left {
-          transform: translate3d(-38px, 0, 0);
+          transform: translate3d(-18px, 0, 0);
         }
         .auto-reveal.auto-reveal-slide-right {
-          transform: translate3d(38px, 0, 0);
+          transform: translate3d(18px, 0, 0);
         }
         .auto-reveal.auto-reveal-scale {
-          transform: scale(0.985);
+          transform: scale(0.992);
         }
         .auto-reveal.auto-reveal-visible {
           opacity: 1;
           transform: translate3d(0, 0, 0);
         }
         .auto-reveal-motion-ready .auto-reveal {
-          transition: opacity 1100ms cubic-bezier(0.16, 1, 0.3, 1), transform 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+          transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
         }
         @media (prefers-reduced-motion: reduce) {
           .auto-reveal, .auto-reveal-visible {

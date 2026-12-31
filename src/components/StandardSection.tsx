@@ -1,4 +1,5 @@
 import { Check } from "lucide-react";
+import { BlurFade } from "@/components/motion/BlurFade";
 
 const standards = [
   "Early priming coordination before finish carpentry and flooring when the project allows it",
@@ -22,7 +23,7 @@ export default function StandardSection() {
         </div>
 
         <div className="flex items-center px-6 py-20 sm:px-10 lg:px-16 xl:px-24">
-          <div className="max-w-2xl">
+          <BlurFade className="max-w-2xl">
             <p className="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-[#c5a374]">The Tauro standard</p>
             <h2 className="text-4xl font-semibold leading-[1.04] tracking-[-0.04em] sm:text-5xl lg:text-6xl">
               Prep is not a phase we rush through.
@@ -42,7 +43,7 @@ export default function StandardSection() {
                 </div>
               ))}
             </div>
-          </div>
+          </BlurFade>
         </div>
       </div>
     </section>

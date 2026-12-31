@@ -82,6 +82,14 @@
 /* Scroll reveal is a JavaScript enhancement owned by AutoReveal.tsx.
    Static CSS never hides page content. */
 
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-shimmer-slide,
+  .animate-spin-around {
+    animation: none !important;
+  }
+}
+
 /* Smooth hover transitions */
 .hover-lift {
   transition: transform 0.3s ease, box-shadow 0.3s ease;

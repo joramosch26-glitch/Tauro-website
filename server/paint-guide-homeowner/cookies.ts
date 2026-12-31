@@ -6,7 +6,7 @@ export const HOMEOWNER_SESSION_COOKIE_PATH = "/api/paint-guide/homeowner";
 export const HOMEOWNER_SESSION_MAX_AGE_SECONDS = 1740;
 
 const COOKIE_NAME = /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/;
-const COOKIE_VALUE = /^[!#$%&'()*+\-./:<=>?@\[\]^_`{|}~0-9A-Za-z]*$/;
+const COOKIE_VALUE = /^[!#$%&'()*+\-./:<=>?@[\]^_`{|}~0-9A-Za-z]*$/;
 
 function cookieAttributes(environment: HomeownerServerEnvironment) {
   const attributes = [

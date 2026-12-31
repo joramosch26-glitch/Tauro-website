@@ -1,12 +1,13 @@
 import { Award, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
+import { BlurFade } from "@/components/motion/BlurFade";
 
 export default function AboutSection() {
   return (
     <section id="about" className="bg-[#f5f3ee] py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-6">
+          <BlurFade className="lg:col-span-6" direction="left">
             <div className="grid grid-cols-2 gap-4">
               <img
                 src="/tauro/interior-open-plan.webp"
@@ -21,9 +22,9 @@ export default function AboutSection() {
                 className="aspect-[4/5] h-auto w-full object-cover"
               />
             </div>
-          </div>
+          </BlurFade>
 
-          <div className="lg:col-span-5 lg:col-start-8">
+          <BlurFade className="lg:col-span-5 lg:col-start-8" direction="right" delay={0.08}>
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#9a6a25]">About Tauro</p>
             <h2 className="text-4xl font-semibold tracking-[-0.04em] text-slate-950 sm:text-5xl">
               A painting partner for projects where details matter.
@@ -57,7 +58,7 @@ export default function AboutSection() {
             >
               More about Tauro
             </Link>
-          </div>
+          </BlurFade>
         </div>
       </div>
     </section>

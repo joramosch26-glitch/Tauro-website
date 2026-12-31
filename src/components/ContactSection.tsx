@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import SubmissionError from "@/components/SubmissionError";
 import { LeadSubmissionError, submitLeadInquiry } from "@/lib/lead-submission";
+import { BlurFade } from "@/components/motion/BlurFade";
 
 const fieldClass = "h-12 rounded-none border-0 border-b border-slate-300 bg-transparent px-0 shadow-none focus-visible:border-[#9a6a25] focus-visible:ring-0";
 
@@ -77,7 +78,7 @@ export default function ContactSection() {
   return (
     <section id="contact" aria-labelledby="home-contact-heading" className="bg-[#f5f3ee] py-20 lg:py-28">
       <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12 lg:gap-20 lg:px-8">
-        <div className="lg:col-span-5">
+        <BlurFade className="lg:col-span-5">
           <p className="mb-7 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-[#9a6a25]">
             <span aria-hidden="true" className="h-px w-8 bg-[#a64036]" />
             Contact Tauro
@@ -96,9 +97,9 @@ export default function ContactSection() {
             <a href="https://www.instagram.com/tauropainting" target="_blank" rel="noopener noreferrer" className="border-b border-slate-400 pb-1 transition-colors hover:text-[#9a6a25]">Instagram</a>
             <a href="https://www.facebook.com/tauropainting" target="_blank" rel="noopener noreferrer" className="border-b border-slate-400 pb-1 transition-colors hover:text-[#9a6a25]">Facebook</a>
           </div>
-        </div>
+        </BlurFade>
 
-        <div className="bg-white px-6 py-9 sm:px-9 sm:py-10 lg:col-span-6 lg:col-start-7 lg:px-10">
+        <BlurFade delay={0.08} className="bg-white px-6 py-9 sm:px-9 sm:py-10 lg:col-span-6 lg:col-start-7 lg:px-10">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#9a6a25]">Project inquiry</p>
           <h3 className="mt-5 text-3xl font-semibold tracking-[-0.035em] text-slate-950">Request a Walkthrough</h3>
           <p className="mt-4 max-w-xl leading-7 text-slate-600">Share the project scope and timing. City or ZIP is helpful but optional; walkthroughs take place at the project site.</p>
@@ -118,7 +119,7 @@ export default function ContactSection() {
             <div><label htmlFor="home-contact-message" className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-600">Project details</label><Textarea name="message" id="home-contact-message" value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Project stage, surfaces, timing, and anything else we should know..." className="mt-3 min-h-32 rounded-none border-0 border-b border-slate-300 bg-transparent px-0 shadow-none focus-visible:border-[#9a6a25] focus-visible:ring-0" required /></div>
             <Button type="submit" disabled={isSubmitting} className="min-h-14 w-full rounded-none bg-slate-950 px-6 text-xs font-semibold uppercase tracking-[0.13em] text-white shadow-none hover:bg-[#9a6a25] disabled:opacity-60 sm:w-auto">{isSubmitting ? "Sending..." : "Request a Walkthrough"}<ArrowUpRight aria-hidden="true" className="ml-3 h-4 w-4" /></Button>
           </form>
-        </div>
+        </BlurFade>
       </div>
     </section>
   );

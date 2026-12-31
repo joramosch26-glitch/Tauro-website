@@ -35,6 +35,7 @@ import NotFound from "./pages/NotFound";
 
 
 import AutoReveal from "./components/AutoReveal";
+import { AnimatePresence, motion, MotionConfig } from "motion/react";
 
 import {
   Phone,
@@ -239,6 +240,7 @@ function App() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-white">
       <a href="#main-content" className="fixed left-4 top-4 z-[100] -translate-y-24 bg-white px-4 py-3 text-sm font-semibold text-slate-950 shadow-lg transition-transform focus:translate-y-0">
         Skip to main content
@@ -343,29 +345,39 @@ function App() {
           </div>
 
           {/* Mobile Menu */}
-          {isMobileMenuOpen && (
-            <div ref={mobileMenuRef} id="mobile-navigation" className="lg:hidden mt-4 pb-4 border-t border-white/10 pt-4 bg-white/95 backdrop-blur-md rounded-xl mt-2 p-4">
-              <div className="flex flex-col gap-3">
-                {navLinks.map((link) => (
+          <AnimatePresence>
+            {isMobileMenuOpen && (
+              <motion.div
+                ref={mobileMenuRef}
+                id="mobile-navigation"
+                className="lg:hidden mt-4 pb-4 border-t border-white/10 pt-4 bg-white/95 backdrop-blur-md rounded-xl mt-2 p-4"
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <div className="flex flex-col gap-3">
+                  {navLinks.map((link) => (
+                    <Link
+                      key={link.name}
+                      to={link.to}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="text-slate-700"
+                    >
+                      {link.name}
+                    </Link>
+                  ))}
                   <Link
-                    key={link.name}
-                    to={link.to}
+                    to="/contact"
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-slate-700"
+                    className="mt-2 inline-flex w-full items-center justify-center bg-slate-950 px-5 py-3 text-sm font-semibold text-white"
                   >
-                    {link.name}
+                    Request a walkthrough
                   </Link>
-                ))}
-                <Link
-                  to="/contact"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="mt-2 inline-flex w-full items-center justify-center bg-slate-950 px-5 py-3 text-sm font-semibold text-white"
-                >
-                  Request a walkthrough
-                </Link>
-              </div>
-            </div>
-          )}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </nav>
 
@@ -489,6 +501,7 @@ function App() {
       </footer>
 
     </div>
+    </MotionConfig>
   );
 }
 

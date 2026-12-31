@@ -1,5 +1,7 @@
 import { ArrowUpRight, Instagram } from "lucide-react";
 import { Link } from "react-router-dom";
+import { BlurFade } from "@/components/motion/BlurFade";
+import { SplitHeadline } from "@/components/motion/SplitHeadline";
 
 const projects = [
   {
@@ -56,17 +58,23 @@ export default function ProjectsSection({
   pageHeading = false,
   prioritizeFirstImage = false,
 }: ProjectsSectionProps) {
-  const Heading = pageHeading ? "h1" : "h2";
-
   return (
     <section id="projects" className="bg-white py-24 lg:py-32">
       <div className="mx-auto max-w-[1500px] px-6 lg:px-8">
-        <div className="mx-auto mb-14 grid max-w-7xl gap-7 lg:grid-cols-12 lg:items-end">
+        <BlurFade className="mx-auto mb-14 grid max-w-7xl gap-7 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#9a6a25]">Selected work</p>
-            <Heading className="text-4xl font-semibold tracking-[-0.04em] text-slate-950 sm:text-5xl lg:text-6xl">
-              The work should speak before we do.
-            </Heading>
+            {pageHeading ? (
+              <SplitHeadline
+                as="h1"
+                className="text-4xl font-semibold tracking-[-0.04em] text-slate-950 sm:text-5xl lg:text-6xl"
+                lines={[{ text: "The work should speak before we do." }]}
+              />
+            ) : (
+              <h2 className="text-4xl font-semibold tracking-[-0.04em] text-slate-950 sm:text-5xl lg:text-6xl">
+                The work should speak before we do.
+              </h2>
+            )}
           </div>
           <div className="flex gap-5 lg:col-span-4 lg:justify-end">
             <Link
@@ -84,27 +92,30 @@ export default function ProjectsSection({
               <Instagram className="h-4 w-4" /> Instagram
             </a>
           </div>
-        </div>
+        </BlurFade>
 
         <div className="grid gap-4 lg:grid-cols-12 lg:auto-rows-auto">
           {projects.map((project, index) => (
-            <article
+            <BlurFade
               key={project.title}
-              className={`group relative overflow-hidden bg-slate-200 ${project.className} ${project.height}`}
+              delay={Math.min(index, 3) * 0.06}
+              className={project.className}
             >
-              <img
-                src={project.image}
-                alt={project.alt ?? `${project.title} by Tauro Painting`}
-                loading={prioritizeFirstImage && index === 0 ? "eager" : "lazy"}
-                fetchPriority={prioritizeFirstImage && index === 0 ? "high" : undefined}
-                className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.025]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/65">{project.detail}</p>
-                <h3 className="text-2xl font-semibold tracking-[-0.02em] text-white sm:text-3xl">{project.title}</h3>
-              </div>
-            </article>
+              <article className={`group relative overflow-hidden bg-slate-200 ${project.height}`}>
+                <img
+                  src={project.image}
+                  alt={project.alt ?? `${project.title} by Tauro Painting`}
+                  loading={prioritizeFirstImage && index === 0 ? "eager" : "lazy"}
+                  fetchPriority={prioritizeFirstImage && index === 0 ? "high" : undefined}
+                  className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-6 transition-transform duration-300 group-hover:-translate-y-1 sm:p-8">
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/65">{project.detail}</p>
+                  <h3 className="text-2xl font-semibold tracking-[-0.02em] text-white sm:text-3xl">{project.title}</h3>
+                </div>
+              </article>
+            </BlurFade>
           ))}
         </div>
       </div>
